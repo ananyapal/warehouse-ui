@@ -2,36 +2,53 @@
 
 A React and TypeScript application for warehouse inventory management, pallet operations, occupancy monitoring and role-based user administration.
 
+## Live deployment
+
+- Frontend: https://warehouse-management-dei.pages.dev/
+- Backend health check: https://ananyapal.pythonanywhere.com/api/health/
+- Backend repository: https://github.com/ananyapal/warehouse-api
+
+The frontend is hosted on Cloudflare Pages and the Django REST API on PythonAnywhere with persistent SQLite storage.
+
 ## Technology stack
 
-- React
-- TypeScript
-- Vite
-- CSS
-- Playwright
+React, TypeScript, Vite, CSS and Playwright.
 
 ## Features
 
-- Interactive 5×5 warehouse map.
-- Pallet details and load/unload operations.
-- Shuttle status and battery information.
+- Interactive 5×5 warehouse map and pallet details.
+- Pallet loading and unloading.
+- Shuttle status and battery monitoring.
 - Seven-day occupancy dashboard.
-- Role-based navigation and user management.
+- Role-based access and user administration.
 - Automatic warehouse refresh every three seconds.
+- Responsive desktop and mobile layout.
+
+## Demo accounts
+
+| Username | Role |
+|---|---|
+| demo_admin | Administrator |
+| demo_auditor | Auditor |
+| demo_technician | Technician |
+
+Hosted passwords are provided separately through the submission form.
 
 ## Local setup
 
-Use a Node.js version compatible with the installed Vite release. The Django backend must be running before using the application.
-Local development and testing were performed using Node.js 22.13.1 and npm 11.0.0.
+Development and testing were performed using Node.js 22.13.1 and npm 11.0.0.
+
+First, initialize and start the backend by following the [Backend Setup Instructions](https://github.com/ananyapal/warehouse-api/blob/main/README.md).
+
+Install dependencies and start the frontend:
 
 ```bash
 npm install
 npm start
 ```
 
-Default frontend URL: http://localhost:5173
-
-Default backend URL: http://127.0.0.1:8000
+- Default frontend URL: http://localhost:5173
+- Default backend URL: http://127.0.0.1:8000
 
 ## Environment variables
 
@@ -40,28 +57,28 @@ Default backend URL: http://127.0.0.1:8000
 | VITE_API_BASE_URL | Backend base URL |
 | HOST | Development server hostname |
 | PORT | Development server port |
-| API_BASE_URL | Backend URL used by automated tests |
-| UI_BASE_URL | Frontend URL used by automated tests |
+| API_BASE_URL | Backend URL for automated tests |
+| UI_BASE_URL | Frontend URL for automated tests |
 | BASE_URL | Alternative frontend test URL |
 | PLAYWRIGHT_JSON_OUTPUT_FILE | JSON test report destination |
 
+An example configuration is available in `.env.example`.
+
 ## Production build
+
+Configure `VITE_API_BASE_URL` for the target backend and execute:
 
 ```bash
 npm run build
 ```
 
-Generated production files are available in `dist/`.
+Production files are generated in `dist/`.
 
 ## Automated testing
 
-Install Chromium:
+Ensure both applications are running and the backend database is seeded with the evaluation accounts.
 
-```bash
-npx playwright install chromium
-```
-
-Provide local evaluation credentials through the following environment variables:
+Configure the following environment variables:
 
 - EVAL_ADMIN_USERNAME
 - EVAL_ADMIN_PASSWORD
@@ -70,33 +87,19 @@ Provide local evaluation credentials through the following environment variables
 - EVAL_TECHNICIAN_USERNAME
 - EVAL_TECHNICIAN_PASSWORD
 
-Ensure both the frontend and backend are running and the backend database has been seeded.
-
-Execute:
+Install Chromium and run the tests:
 
 ```bash
+npx playwright install chromium
 npm test
 ```
 
-The tests run noninteractively using Chromium. A complete JSON report is written to `playwright-results.json` unless an alternative output path is supplied.
+Tests run noninteractively, with a JSON report generated at `playwright-results.json` or the configured output path.
 
-## Recorded test results
+All three Playwright end-to-end tests passed locally, covering administrator access, auditor permissions, technician pallet operations and cross-session updates.
 
-Local execution on November 30, 2026:
+## Documentation
 
-| Test | Result |
-|---|---|
-| Admin warehouse, dashboard and user account access | Passed |
-| Auditor read-only warehouse access | Passed |
-| Technician load/unload and cross-session refresh | Passed |
-
-Two consecutive successful runs completed in 14.8 seconds and 13.5 seconds respectively.
-
-An earlier run failed because of missing Playwright configuration and relative URL navigation. These issues were corrected before the successful runs.
-
-## Additional documentation
-
-- `DESIGN.md`: Architecture, implementation decisions and limitations.
-- `AI_USAGE.md`: AI-assisted development workflow and verification.
-
-Backend repository and hosted application links will be added before submission.
+- [System Design](./DESIGN.md) — Architecture, design decisions and limitations.
+- [AI Usage Disclosure](./AI_USAGE.md) — AI-assisted development and verification.
+- [Backend Documentation](https://github.com/ananyapal/warehouse-api/blob/main/README.md) — Backend setup and configuration.
